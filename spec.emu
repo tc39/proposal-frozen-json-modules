@@ -148,7 +148,7 @@ contributors: Linus Groh
               1. If _attr_.[[Key]] is *"freeze"*, then
                 1. If _attr_.[[Value]] is not a Boolean, throw a *TypeError* exception.
                 1. Set _freeze_ to _attr_.[[Value]].
-            1. Return the JSON Parse Options Record { [[Freeze]]: _freeze_, [[PreferNullPrototype]]: _freeze_ }.
+            1. Return the JSON Parse Options Record { [[Freeze]]: _freeze_, [[NullPrototypeObjects]]: _freeze_ }.
           </emu-alg>
         </emu-clause>
       </emu-clause>

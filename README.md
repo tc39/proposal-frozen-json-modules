@@ -112,7 +112,7 @@ the only syntax this proposal adds.
 - **[JSON.parse Options](https://github.com/tc39/proposal-json-parseimmutable)**
   (Stage 2.7)
 
-  Introduces `JSON.parse(text, { freeze: true, preferNullPrototype: true })`.
+  Introduces `JSON.parse(text, { freeze: true, nullPrototypeObjects: true })`.
 
 - **[Import Bytes](https://github.com/tc39/proposal-import-bytes)** (Stage 2.7)
 
@@ -161,13 +161,11 @@ the only syntax this proposal adds.
 
 ## Open design questions
 
-- Should JSON modules also support the `preferNullPrototype` attribute? In
+- Should JSON modules also support the `nullPrototypeObjects` attribute? In
   `JSON.parse` it defaults to the value of `freeze`, so `freeze: true` already
   produces null-prototype objects, and a separate attribute would only be needed
-  to opt out. Full parity with `JSON.parse` options isn't possible anyway, since
-  options like a reviver function can't be expressed as import attributes. This
-  highly depends on the outcome of
-  [tc39/proposal-json-parseimmutable#24](https://github.com/tc39/proposal-json-parseimmutable/issues/24).
+  to opt out. Full parity with `JSON.parse` options is possible today, but
+  future options might not be expressible as import attributes.
 - With Import Bytes at Stage 2.7 it is too late to change it, but should there
   be a follow-up proposal for `with { type: "bytes", immutable: false }`? Or do
   we accept that JSON is mutable by default with a way to opt into freezing, and
