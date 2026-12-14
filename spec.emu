@@ -126,8 +126,8 @@ contributors: Linus Groh
           <dl class="header">
           </dl>
           <emu-alg>
-            1. <ins>Let _options_ be ? CreateJSONParseOptionsFromImportAttributes(_attributes_).</ins>
-            1. Let _parseResult_ be ? ParseJSON(_source_<ins>, _options_</ins>).
+            1. Let _options_ be <del>! CreateJSONParseOptions()</del><ins>? CreateJSONParseOptionsFromImportAttributes(_attributes_)</ins>.
+            1. Let _parseResult_ be ? ParseJSON(_source_, _options_).
             1. Return CreateDefaultExportSyntheticModule(_parseResult_.[[Value]]).
           </emu-alg>
         </emu-clause>
